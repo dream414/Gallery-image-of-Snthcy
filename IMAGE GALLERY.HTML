@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modern Image Gallery</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      padding: 40px 20px;
+    }
+
+    .title {
+      text-align: center;
+      color: #fff;
+      font-size: 38px;
+      margin-bottom: 40px;
+    }
+
+    /* ===== GALLERY GRID ===== */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    /* ===== GALLERY ITEM ===== */
+    .gallery-item {
+      position: relative;
+      height: 230px;
+      border-radius: 18px;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: 0 20px 35px rgba(0,0,0,0.3);
+      transition: transform 0.4s ease;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-12px);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.2);
+    }
+
+    /* ===== OVERLAY (HOVER TEXT) ===== */
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: 0.4s ease;
+      backdrop-filter: blur(4px);
+    }
+
+    .gallery-item:hover .overlay {
+      opacity: 1;
+    }
+
+    .caption {
+      text-align: center;
+      color: #fff;
+      transform: translateY(20px);
+      transition: 0.4s ease;
+    }
+
+    .gallery-item:hover .caption {
+      transform: translateY(0);
+    }
+
+    .caption h3 {
+      font-size: 20px;
+      margin-bottom: 6px;
+    }
+
+    .caption span {
+      font-size: 14px;
+      opacity: 0.85;
+    }
+
+    /* ===== LIGHTBOX ===== */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+    }
+
+    .lightbox img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 12px;
+      animation: zoom 0.4s ease;
+    }
+
+    @keyframes zoom {
+      from { transform: scale(0.7); }
+      to { transform: scale(1); }
+    }
+
+    .lightbox span {
+      position: absolute;
+      top: 25px;
+      right: 35px;
+      font-size: 40px;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    @media (max-width: 600px) {
+      .title {
+        font-size: 28px;
+      }
+      .gallery-item {
+        height: 200px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1 class="title">✨ Modern Image Gallery ✨</h1>
+
+  <div class="gallery">
+
+    <!-- ROW 1 -->
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="https://picsum.photos/600/400?1">
+      <div class="overlay">
+        <div class="caption">
+          <h3>Nature</h3>
+          <span>Beautiful View</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="https://picsum.photos/600/400?2">
+      <div class="overlay">
+        <div class="caption">
+          <h3>Mountains</h3>
+          <span>Cold Breeze</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="https://picsum.photos/600/400?3">
+      <div class="overlay">
+        <div class="caption">
+          <h3>City</h3>
+          <span>Urban Life</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ROW 2 -->
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="https://picsum.photos/600/400?4">
+      <div class="overlay">
+        <div class="caption">
+          <h3>Ocean</h3>
+          <span>Fresh Waves</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="https://picsum.photos/600/400?5">
+      <div class="overlay">
+        <div class="caption">
+          <h3>Sunset</h3>
+          <span>Golden Hour</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="https://picsum.photos/600/400?6">
+      <div class="overlay">
+        <div class="caption">
+          <h3>Forest</h3>
+          <span>Green World</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ROW 3 (EXTRA) -->
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="https://picsum.photos/600/400?7">
+      <div class="overlay">
+        <div class="caption">
+          <h3>Road</h3>
+          <span>Long Journey</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="https://picsum.photos/600/400?8">
+      <div class="overlay">
+        <div class="caption">
+          <h3>Sky</h3>
+          <span>Blue Peace</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox">
+    <span onclick="closeLightbox()">✕</span>
+    <img id="lightbox-img">
+  </div>
+
+  <script>
+    function openLightbox(element) {
+      document.getElementById("lightbox-img").src =
+        element.querySelector("img").src;
+      document.getElementById("lightbox").style.display = "flex";
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightbox").style.display = "none";
+    }
+  </script>
+
+</body>
+</html>
